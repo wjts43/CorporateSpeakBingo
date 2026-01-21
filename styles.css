@@ -1,0 +1,397 @@
+/* Corporate Speak Bingo - Styles */
+
+:root {
+    --corporate-blue: #1a365d;
+    --corporate-blue-light: #2c5282;
+    --corporate-gray: #4a5568;
+    --corporate-gray-light: #718096;
+    --accent-gold: #d69e2e;
+    --accent-green: #38a169;
+    --bg-light: #f7fafc;
+    --bg-card: #ffffff;
+    --text-dark: #1a202c;
+    --text-light: #e2e8f0;
+    --border-color: #cbd5e0;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(135deg, var(--bg-light) 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+.app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--corporate-blue);
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.tagline {
+    font-style: italic;
+    color: var(--corporate-gray-light);
+    font-size: 1rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.grid-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.grid-selector label {
+    font-weight: 600;
+    color: var(--corporate-gray);
+}
+
+.size-btn {
+    padding: 8px 16px;
+    border: 2px solid var(--corporate-blue);
+    background: white;
+    color: var(--corporate-blue);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.size-btn:hover {
+    background: var(--corporate-blue-light);
+    color: white;
+}
+
+.size-btn.active {
+    background: var(--corporate-blue);
+    color: white;
+}
+
+.btn-primary {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--corporate-blue) 0%, var(--corporate-blue-light) 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Game Info */
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+.timer, .best-score {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timer-label, .best-label {
+    font-weight: 600;
+    color: var(--corporate-gray);
+}
+
+#timer-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--corporate-blue);
+    font-family: 'Courier New', monospace;
+}
+
+#best-score-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    font-family: 'Courier New', monospace;
+}
+
+/* Bingo Card */
+.bingo-card {
+    display: grid;
+    gap: 8px;
+    background: var(--corporate-blue);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 25px;
+}
+
+.bingo-card.grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.bingo-card.grid-6 {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.bingo-card.grid-7 {
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.bingo-square {
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 3px solid transparent;
+    line-height: 1.2;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+.bingo-square:hover {
+    background: #edf2f7;
+    transform: scale(1.02);
+}
+
+.bingo-square.marked {
+    background: linear-gradient(135deg, var(--accent-green) 0%, #2f855a 100%);
+    color: white;
+    border-color: #276749;
+}
+
+.bingo-square.marked:hover {
+    background: linear-gradient(135deg, #2f855a 0%, #276749 100%);
+}
+
+.bingo-square.winning {
+    animation: pulse 0.5s ease infinite alternate;
+    border-color: var(--accent-gold);
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* Grid size adjustments */
+.grid-5 .bingo-square {
+    font-size: 0.85rem;
+}
+
+.grid-7 .bingo-square {
+    font-size: 0.65rem;
+    padding: 5px;
+}
+
+/* Bingo Overlay */
+.bingo-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 54, 93, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.bingo-overlay.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.bingo-text {
+    font-size: 6rem;
+    font-weight: 900;
+    color: var(--accent-gold);
+    text-shadow: 4px 4px 0 var(--corporate-blue-light);
+    animation: bounceIn 0.5s ease;
+    letter-spacing: 10px;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.bingo-subtext {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.bingo-time {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 30px;
+    font-family: 'Courier New', monospace;
+}
+
+.bingo-time span {
+    color: var(--accent-gold);
+}
+
+/* Leaderboard */
+.leaderboard {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.leaderboard h3 {
+    color: var(--corporate-blue);
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+#leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: var(--bg-light);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.leaderboard-item .rank {
+    font-weight: 700;
+    color: var(--corporate-blue);
+    width: 30px;
+}
+
+.leaderboard-item .rank.gold {
+    color: #d69e2e;
+}
+
+.leaderboard-item .rank.silver {
+    color: #718096;
+}
+
+.leaderboard-item .rank.bronze {
+    color: #c05621;
+}
+
+.leaderboard-item .size {
+    color: var(--corporate-gray-light);
+    flex: 1;
+    text-align: center;
+}
+
+.leaderboard-item .time {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--accent-green);
+}
+
+.no-scores {
+    text-align: center;
+    color: var(--corporate-gray-light);
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: var(--corporate-gray-light);
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .bingo-card {
+        padding: 10px;
+        gap: 5px;
+    }
+
+    .bingo-square {
+        font-size: 0.6rem;
+        padding: 4px;
+    }
+
+    .grid-7 .bingo-square {
+        font-size: 0.5rem;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .game-info {
+        gap: 20px;
+    }
+
+    .bingo-text {
+        font-size: 4rem;
+    }
+}

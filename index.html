@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Speak Bingo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Corporate Speak Bingo</h1>
+            <p class="tagline">"Let's circle back on that synergy"</p>
+        </header>
+
+        <div class="controls">
+            <div class="grid-selector">
+                <label>Grid Size:</label>
+                <button class="size-btn" data-size="5">5x5</button>
+                <button class="size-btn active" data-size="6">6x6</button>
+                <button class="size-btn" data-size="7">7x7</button>
+            </div>
+            <button id="new-game-btn" class="btn-primary">New Game</button>
+        </div>
+
+        <div class="game-info">
+            <div class="timer">
+                <span class="timer-label">Time:</span>
+                <span id="timer-display">00:00</span>
+            </div>
+            <div class="best-score">
+                <span class="best-label">Best:</span>
+                <span id="best-score-display">--:--</span>
+            </div>
+        </div>
+
+        <div id="bingo-card" class="bingo-card grid-6">
+            <!-- Bingo squares will be generated here -->
+        </div>
+
+        <div id="bingo-overlay" class="bingo-overlay hidden">
+            <div class="bingo-text">BINGO!</div>
+            <div class="bingo-subtext">You survived the meeting!</div>
+            <div class="bingo-time">Time: <span id="final-time">00:00</span></div>
+            <button id="play-again-btn" class="btn-primary">Play Again</button>
+        </div>
+
+        <div class="leaderboard">
+            <h3>Best Times</h3>
+            <div id="leaderboard-list">
+                <!-- Best times will be listed here -->
+            </div>
+        </div>
+
+        <footer>
+            <p>Click squares when you hear the phrase. Get a line in any direction to win!</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
